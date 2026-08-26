@@ -4,93 +4,93 @@
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 ![Course](https://img.shields.io/badge/Course-Automata%20Theory-orange)
 
-This repository contains my Python implementations for four core projects in Automata Theory and Formal Languages, organized into separate folders for each project.
+This repository contains robust Python implementations of four core projects in Automata Theory and Formal Languages. Designed with clean architecture, type hinting, and comprehensive error handling, this project demonstrates the practical application of theoretical computer science concepts.
+
+---
 
 ## 📋 Project Overview
 
 ### 1. DFA String Acceptor
-**📁 Folder:** `project1_dfa/`
-- **Description:** A program that reads the formal specification of a Deterministic Finite Automaton (DFA) from an input file. It then interactively checks whether user-provided strings are accepted or rejected by the automaton.
-- **Input Format:** The DFA is defined in a text file (`DFA_Input_1.txt`) with a specific structure:
-    - Line 1: Alphabet symbols (space-separated)
-    - Line 2: Set of states (space-separated)
-    - Line 3: The start state
-    - Line 4: The final (accepting) states (space-separated)
-    - Subsequent Lines: Transition functions in the format `[current_state] [input_symbol] [next_state]`
-- **Features:** Robust error handling for invalid input characters with helpful error messages.
+**📁 Folder:** `1_dfa_string_acceptance/`
+- **Description:** A program that reads the formal specification of a Deterministic Finite Automaton (DFA) from an input file and interactively checks whether user-provided strings are accepted or rejected.
+- **Input Format:** The DFA is defined in `dfa_input_1.txt`:
+  - Line 1: Alphabet symbols (space-separated)
+  - Line 2: Set of states (space-separated)
+  - Line 3: The start state
+  - Line 4: The final (accepting) states (space-separated)
+  - Subsequent Lines: Transition functions as `[current_state] [input_symbol] [next_state]`
+- **Features:** Robust error handling for invalid input characters and malformed configuration files.
 
 ### 2. NFA to DFA Converter (with λ-transitions)
-**📁 Folder:** `project2_nfa_to_dfa/`
-- **Description:** A comprehensive converter that transforms a Nondeterministic Finite Automaton (NFA) with lambda (λ) transitions into an equivalent Deterministic Finite Automaton (DFA) using the **powerset construction method**.
-- **Key Algorithms:**
-  - Lambda closure computation
+**📁 Folder:** `2_nfa_to_dfa/`
+- **Description:** A comprehensive converter that transforms a Nondeterministic Finite Automaton (NFA) with lambda (λ) transitions into an equivalent DFA using the **powerset construction method**.
+- **Key Algorithms:** 
+  - Lambda (ε) closure computation
   - State reachability analysis
   - Trap state handling for undefined transitions
-- **Input:** Reads NFA definition from `NFA_Input_2.txt` (supports λ-transitions)
-- **Output:** Generates equivalent DFA and writes to `DFA_Output_2.txt` in standard format
+- **Input/Output:** Reads from `nfa_input_2.txt` and generates an equivalent DFA in `dfa_output_2.txt`.
 
 ### 3. Regular Expression to NFA Converter (Thompson's Construction)
-**📁 Folder:** `project3_re_to_nfa/`
-- **Description:** A comprehensive compiler that transforms Regular Expressions (RE) into equivalent Non-deterministic Finite Automata (NFA) using **Thompson's Construction algorithm** with recursive parsing.
-- **Input Format:** The input file `RE_Input_3.txt` has a specific structure:
-    - Line 1: The alphabet symbols (space-separated)
-    - Line 2: The regular expression string (supports `+` for union, `^` for Kleene star, and parentheses for grouping)
-    - Example: `(a+b)^*b` describes all strings over {a, b} ending with 'b'
-- **Advanced Features:**
-  - Full support for concatenation, union (`+`), and Kleene star (`^`) operations
-  - Parentheses handling for complex expressions
+**📁 Folder:** `3_re_to_nfa/`
+- **Description:** A compiler that transforms Regular Expressions (RE) into equivalent NFAs using **Thompson's Construction algorithm** with recursive parsing.
+- **Input Format:** Defined in `re_input_3.txt`:
+  - Line 1: Alphabet symbols (space-separated)
+  - Line 2: The regular expression string (supports `+` for union, `^` for Kleene star, and parentheses for grouping). *Example: `(a+b)^*b`*
+- **Advanced Features:** 
+  - Full support for concatenation, union (`+`), and Kleene star (`^`)
+  - Parentheses handling for complex nested expressions
   - Exponentiation support (e.g., `a^3` for exactly 3 repetitions)
-  - Epsilon (λ) transitions for proper NFA construction
-- **Output:** Generates the corresponding NFA and writes its complete definition to `NFA_Output_3.txt`
+  - Proper epsilon (λ) transition generation
 
 ### 4. Turing Machine Simulator for Piecewise Function
-**📁 Folder:** `project4_turing_machine/`
-- **Description:** A simulator for a Turing Machine that computes the piecewise function:
-<img width="447" height="102" alt="image" src="https://github.com/user-attachments/assets/d20b4012-f7fe-4d03-a41d-8be44755d382" />
+**📁 Folder:** `4_turing_machine/`
+- **Description:** A simulator for a Turing Machine that computes a specific piecewise mathematical function:
+  <img width="447" height="102" alt="Piecewise Function" src="https://github.com/user-attachments/assets/d20b4012-f7fe-4d03-a41d-8be44755d382" />
+- **Implementation:** Takes two positive integers `x` and `y` as input (in unary representation, e.g., `3` = `'111'`) and computes the result.
+- **Features:** Detailed tape visualization, step-by-step execution mode, and comprehensive state transition logging.
 
-- **Implementation:** The Turing Machine takes two positive integers `x` and `y` as input (in unary representation, e.g., '3' = `'111'`) and computes the result according to the piecewise function.
-- **Features:** Includes detailed tape visualization, step-by-step execution mode, and comprehensive state transition handling.
+---
 
 ## 🚀 How to Run
 
-1. **Prerequisites:** Ensure you have Python 3.8 or higher installed
-2. **Clone the repository:**
+### 1. Prerequisites: 
+Ensure you have **Python 3.8 or higher** installed. No external dependencies are required, as this project utilizes the Python Standard Library.
+### 2. **Clone the repository:**
  ```bash
  git clone <https://github.com/Amirbehnam1009/Theory-of-Languages-and-Machines>
  cd Theory-of-Languages-and-Machines
 ```
-3. **Navigate to each project folder and run individually:**
+### 3. Execute Projects
+Navigate to each project folder and run the respective Python script:
 
-    **Project 1: DFA Simulator**
-    ``` bash
-    cd 1. DFA String Acceptance
-    python DFA String Acceptance.py
-    ```
-    The program will read `DFA_Input_1.txt` and prompt for input strings
+**Project 1: DFA Simulator**
+```bash
+cd 1_dfa_string_acceptance
+python dfa_acceptor.py
+```
+(The program will read `DFA_Input_1.txt` and prompt for input strings)
     
-    **Project 2: NFA to DFA Converter**
+**Project 2: NFA to DFA Converter**
     
-    ``` bash
-    cd 2. NFA To DFA
-    python NFA To DFA.py
-    ```
-    Reads `NFA_Input_2.txt` and generates `DFA_Output_2.txt`
+``` bash
+cd 2. NFA To DFA
+python NFA To DFA.py
+```
+(Reads `Nfa_Input_2.txt` and generates `Dfa_Output_2.txt`.)
     
-    **Project 3: RE to NFA Converter**
-    
-    ``` bash
-    cd 3. Regular Expression To NFA
-    python Regular_Expression_To_NFA.py
-    ```
-    Reads `RE_Input_3.txt` and generates `NFA_Output_3.txt`
-    
-    **Project 4: Turing Machine Simulator**
-    
-    ```bash
-    cd 4. Turing Machine
-    python TuringMachine.py
-    ```
-    Prompts for input values and simulates the Turing Machine computation
+**Project 3: RE to NFA Converter**
+``` bash
+cd 3. Regular Expression To NFA
+python Regular_Expression_To_NFA.py
+```
+(Reads `RE_Input_3.txt` and generates `NFA_Output_3.txt)
+
+**Project 4: Turing Machine Simulator**
+```bash
+cd 4. Turing Machine
+python TuringMachine.py
+```
+(Prompts for unary input values and simulates the computation step-by-step.)
 
 ## 📁 Repository Structure
 ``` text
